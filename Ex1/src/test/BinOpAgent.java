@@ -16,7 +16,6 @@ public class BinOpAgent implements Agent{
         t1.subscribe(this);
         t2.subscribe(this);
         this.b = b;
-        
     }
 
     public void callback(String topic, Message msg){
