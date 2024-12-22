@@ -21,7 +21,9 @@ public class BinOpAgent implements Agent{
         Message m = n.getMessage();
         if(m.asDouble != Double.NaN){
             t1.publish(m);
+            t1.addPublisher(this);
             t2.publish(m);
+            t2.addPublisher(this);
         }
     }
 
@@ -37,6 +39,7 @@ public class BinOpAgent implements Agent{
         if(v1 != null && v2 != null){
             double res = b.apply(v1, v2);
             t3.publish(new Message(res));
+            t3.addPublisher(this);
         }
     }
     @Override
@@ -58,6 +61,9 @@ public class BinOpAgent implements Agent{
         t1.unsubscribe(this);
         t2.unsubscribe(this);
         t3.unsubscribe(this);
+        t1.removePublisher(this);
+        t2.removePublisher(this);
+        t3.removePublisher(this);
     }
     
 }
