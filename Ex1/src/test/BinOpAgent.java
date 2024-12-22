@@ -57,6 +57,7 @@ public class BinOpAgent implements Agent{
     public void close(){
         t1.unsubscribe(this);
         t2.unsubscribe(this);
+        t3.unsubscribe(this);
     }
     
 }
