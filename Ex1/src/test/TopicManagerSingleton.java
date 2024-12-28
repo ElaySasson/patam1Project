@@ -14,6 +14,9 @@ public class TopicManagerSingleton{
         }
 
         private Map<String, Topic> data = new HashMap<>();
+        public Map<String, Topic> getData(){
+            return data;
+        }
         
         public Topic getTopic(String name){
             if(data.containsKey(name)){
