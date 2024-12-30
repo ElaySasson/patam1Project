@@ -14,6 +14,7 @@ public class Graph extends ArrayList<Node>{
         }
         return false;
     }
+
     public void createFromTopics(){
        TopicManager tm =  TopicManagerSingleton.get();
        Map<String, Topic> map = tm.getData();
@@ -33,12 +34,9 @@ public class Graph extends ArrayList<Node>{
             sb.insert(0, 'A');
 
             na = new Node(sb.toString());
-            na.addEdge(n);
-
-            
             n.addEdge(na);
-            
             add(na);
+
         }
         add(n);
        }
