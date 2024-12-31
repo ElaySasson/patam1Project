@@ -9,9 +9,23 @@ public class Graph extends ArrayList<Node>{
     
     public boolean hasCycles() {
         for(int i = 0; i < size(); ++i){
-            if(get(i).hasCycles()){
+            if(helpHasCycles(get(i))){
                 return true;
             }
+        }
+        return false;
+    }
+
+    private boolean helpHasCycles(Node n){
+        if(n.hasCycles()){
+            return true;
+        }
+        for(Node e : n.getEdges()){
+            if(helpHasCycles(e)){
+                return true;
+            }
+            
+
         }
         return false;
     }
