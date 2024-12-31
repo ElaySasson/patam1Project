@@ -1,46 +1,68 @@
 package test;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 import test.TopicManagerSingleton.TopicManager;
 
 public class Graph extends ArrayList<Node>{
     
     public boolean hasCycles() {
-        for(Node n : toArray(new Node[0])){
-            if(n.hasCycles()){
+        for(int i = 0; i < size(); ++i){
+            if(get(i).hasCycles()){
                 return true;
             }
         }
         return false;
     }
 
-    public void createFromTopics(){
-       TopicManager tm =  TopicManagerSingleton.get();
-       Map<String, Topic> map = tm.getData();
-       StringBuilder sb = null;
-       Node n = null, na = null;
-       Topic t = null;
+    public void createFromTopics() {
+    TopicManager tm = TopicManagerSingleton.get();
+    Map<String, Topic> map = tm.getData();
+    Map<String, Node> nodeMap = new HashMap<>();
+    StringBuilder sb;
 
-       for(Map.Entry<String, Topic> e : map.entrySet()){
-        sb = new StringBuilder(e.getKey());
-        sb.insert(0, 'T');
+    for (Map.Entry<String, Topic> entry : map.entrySet()) {
 
-        n = new Node(sb.toString());
-        t = e.getValue();
+        sb = new StringBuilder(entry.getKey());
+        sb.insert(0, 'T'); 
+        String topicNodeName = sb.toString();
 
-        for(Agent a : t.getSubs()){
-            sb = new StringBuilder(a.getName());
-            sb.insert(0, 'A');
-
-            na = new Node(sb.toString());
-            n.addEdge(na);
-            add(na);
-
+        Node topicNode = nodeMap.get(topicNodeName);
+        if (topicNode == null) {
+            topicNode = new Node(topicNodeName);
+            nodeMap.put(topicNodeName, topicNode);
         }
-        add(n);
-       }
-    }    
 
+        Topic topic = entry.getValue();
+
+        for (Agent subscriber : topic.getSubs()) {
+            sb = new StringBuilder(subscriber.getName());
+            sb.insert(0, 'A');
+            String agentNodeName = sb.toString();
+
+            Node agentNode = nodeMap.get(agentNodeName);
+            if (agentNode == null) {
+                agentNode = new Node(agentNodeName);
+                nodeMap.put(agentNodeName, agentNode);
+            }
+            topicNode.addEdge(agentNode);
+        }
+
+        for (Agent publisher : topic.getPubs()) {
+            sb = new StringBuilder(publisher.getName());
+            sb.insert(0, 'A'); 
+            String agentNodeName = sb.toString();
+
+            if (!nodeMap.containsKey(agentNodeName)) {
+                Node agentNode = new Node(agentNodeName);
+                nodeMap.put(agentNodeName, agentNode);
+            }
+        }
+    }
+
+    clear();
+    addAll(nodeMap.values());
+} 
     
 }
