@@ -12,6 +12,7 @@ public class IncAgent implements Agent{
         t1 = tm.getTopic(subs[0]);
         t1.subscribe(this);
         t2 = tm.getTopic(pubs[0]);
+        t2.addPublisher(this);
     }
 
     @Override
@@ -29,7 +30,6 @@ public class IncAgent implements Agent{
         if(topic.equals(t1.name)){
             x = msg.asDouble + 1;
             t2.publish(new Message(x));
-            t2.addPublisher(this);
         }
     }
 
